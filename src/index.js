@@ -4,6 +4,7 @@ import path from "path";
 import config from "./config.js";
 import vrzRoutes from "./routes/vrz.js";
 import { startScheduler } from "./services/scheduler.js";
+import { startAlertScheduler } from "./services/alerts.js";
 
 const app = express();
 const publicDir = path.resolve(process.cwd(), "public");
@@ -25,6 +26,7 @@ mongoose
       console.log(`[vrz] API listening on ${config.port}`);
     });
     startScheduler();
+    startAlertScheduler();
   })
   .catch((error) => {
     console.error("[vrz] Mongo connection failed:", error.message);

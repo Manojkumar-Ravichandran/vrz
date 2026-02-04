@@ -1,4 +1,4 @@
-# VRZ Nifty-50 Dashboard Backend
+﻿# VRZ Nifty-50 Dashboard Backend
 
 Node.js + Express + MongoDB backend for a Nifty-50 VRZ High/Low zone dashboard.
 
@@ -73,11 +73,26 @@ DISABLE_CRON=false
 FETCH_CONCURRENCY=5
 CANDLE_RANGE_INITIAL=60d
 CANDLE_RANGE_REGULAR=10d
+VIX_SYMBOL=^INDIAVIX
+INDEX_SYMBOL=^NSEI
 PIVOT_LOOKBACK=3
 PIVOT_LOOKFORWARD=3
 MIN_ZONE_WIDTH_PCT=0.05
 NEAR_PCT=0.4
+TELEGRAM_BOT_TOKEN=...
+TELEGRAM_CHAT_ID=...
+ALERT_ENABLED=true
+ALERT_CRON=* * * * *
+ALERT_TIMEZONE=Asia/Kolkata
+ALERT_WINDOW_START=09:15
+ALERT_WINDOW_END=15:30
+ALERT_INTERVAL_MINUTES=30
 ```
+
+## Telegram Alerts
+- Sends a summary alert every 30 minutes during market hours (default 09:15-15:30 IST, Mon-Fri).
+- Includes Nifty 50 LTP/high/low, India VIX, and VRZ High/Low counts.
+- Controlled via `ALERT_*` variables in `.env`.
 
 ## Data Notes
 - Yahoo Finance chart API is unofficial; it can rate-limit. Use `FETCH_CONCURRENCY` to tune.
@@ -114,3 +129,4 @@ Docs: https://www.koyeb.com/pricing
 - `src/services/scheduler.js`: 1-minute cron job.
 - `src/routes/vrz.js`: API endpoint.
 - `src/models/*.js`: MongoDB schemas.
+
