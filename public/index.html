@@ -1,0 +1,108 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VRZ Nifty-50 Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orbs"></div>
+    <main class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">VRZ High/Low Zone Scanner</p>
+          <h1>Nifty-50 VRZ Dashboard</h1>
+          <p class="subtitle">
+            Live view of stocks trading near active VRZ zones using 30-minute candles.
+          </p>
+        </div>
+        <div class="actions">
+          <button id="refreshBtn" class="btn btn-primary">Refresh now</button>
+          <label class="toggle">
+            <input type="checkbox" id="autoRefresh" checked />
+            <span>Auto refresh (1 min)</span>
+          </label>
+        </div>
+      </header>
+
+      <section class="stats">
+        <div class="card stat">
+          <p class="label">Tracked symbols</p>
+          <p id="totalInstruments" class="value">--</p>
+        </div>
+        <div class="card stat index">
+          <p class="label">Nifty 50 Index</p>
+          <p id="niftyIndexLtp" class="value">--</p>
+          <div class="split">
+            <span>High</span>
+            <span id="niftyIndexHigh">--</span>
+          </div>
+          <div class="split">
+            <span>Low</span>
+            <span id="niftyIndexLow">--</span>
+          </div>
+        </div>
+        <div class="card stat vix">
+          <p class="label">India VIX</p>
+          <p id="indiaVixValue" class="value">--</p>
+          <p id="indiaVixTime" class="value small">--</p>
+        </div>
+        <div class="card stat high">
+          <p class="label">VRZ High nearby</p>
+          <p id="vrzHighCount" class="value">--</p>
+        </div>
+        <div class="card stat low">
+          <p class="label">VRZ Low nearby</p>
+          <p id="vrzLowCount" class="value">--</p>
+        </div>
+        <div class="card stat">
+          <p class="label">Last updated</p>
+          <p id="lastUpdated" class="value small">--</p>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="search">
+          <input id="symbolFilter" type="text" placeholder="Filter by symbol..." />
+        </div>
+        <div class="status">
+          <span id="statusDot" class="dot idle"></span>
+          <span id="statusText">Idle</span>
+        </div>
+      </section>
+
+      <section class="lists">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>VRZ High Zone Watchlist</h2>
+            <p>Stocks approaching active VRZ High zones.</p>
+          </div>
+          <div id="vrzHighList" class="grid"></div>
+          <p id="vrzHighEmpty" class="empty">No stocks near VRZ High zones.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>VRZ Low Zone Watchlist</h2>
+            <p>Stocks approaching active VRZ Low zones.</p>
+          </div>
+          <div id="vrzLowList" class="grid"></div>
+          <p id="vrzLowEmpty" class="empty">No stocks near VRZ Low zones.</p>
+        </div>
+
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+
+
+
